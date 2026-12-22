@@ -1,2 +1,5 @@
-# codeaibc-mubashir418555-e-cinema
-e cinema by Munashir Sanjrani
+# e cinema
+
+Built by **Munashir Sanjrani** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/mubashir418555/e-cinema/

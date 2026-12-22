@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mobi Cinema</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./css/style.css">
+    <script defer src="./js/app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">Mobi <span>Cinema</span></div>
+        <nav class="nav-links">
+            <a href="#" data-section="hero">Movies</a>
+            <a href="#" data-section="coming-soon">Coming Soon</a>
+            <a href="#" id="my-tickets-link">My Tickets</a>
+        </nav>
+        <div class="header-controls">
+            <input type="text" id="search-input" placeholder="Search movies..." aria-label="Search movies">
+            <button id="login-btn">Login</button>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 id="hero-title"></h1>
+            <p id="hero-description"></p>
+            <div class="hero-buttons">
+                <button id="trailer-btn">Watch Trailer</button>
+                <button id="book-now-btn">Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="filters" class="filters">
+        <select id="genre-filter" aria-label="Filter by genre">
+            <option value="">All Genres</option>
+            <option value="Action">Action</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Drama">Drama</option>
+            <option value="Animation">Animation</option>
+            <option value="Pakistani">Pakistani</option>
+        </select>
+    </section>
+
+    <section id="now-showing" class="movie-grid">
+        <h2 class="section-title">Now Showing</h2>
+        <div class="grid" id="now-showing-grid"></div>
+    </section>
+
+    <section id="top-popular" class="horizontal-slider">
+        <h2 class="section-title">Top Popular Movies</h2>
+        <div class="slider-track" id="top-popular-track"></div>
+    </section>
+
+    <section id="coming-soon" class="coming-soon">
+        <h2 class="section-title">Coming Soon</h2>
+        <div class="grid" id="coming-soon-grid"></div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <div>
+                <h3>Locations</h3>
+                <p>Karachi, Lahore, Islamabad</p>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>Email: info@mobicinema.pk<br>Phone: +92 300 1234567</p>
+            </div>
+        </div>
+        <p class="copyright">© 2026 Mobi Cinema. All rights reserved.</p>
+    </footer>
+
+    <!-- Movie Detail Popup -->
+    <dialog id="movie-popup" class="popup">
+        <button class="close-btn" aria-label="Close">&times;</button>
+        <div class="popup-content">
+            <img id="popup-poster" alt="">
+            <div class="details">
+                <h2 id="popup-title"></h2>
+                <p id="popup-story"></p>
+                <p><strong>Cast:</strong> <span id="popup-cast"></span></p>
+                <p><strong>Director:</strong> <span id="popup-director"></span></p>
+                <p><strong>Genre:</strong> <span id="popup-genre"></span></p>
+                <p><strong>Duration:</strong> <span id="popup-duration"></span></p>
+                <p><strong>Rating:</strong> <span id="popup-rating"></span></p>
+                <button id="select-seats-btn">Select Seats</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Seat Selection -->
+    <dialog id="seat-dialog" class="popup">
+        <button class="close-btn" aria-label="Close">&times;</button>
+        <h2>Select Seats</h2>
+        <div class="screen">Screen</div>
+        <div class="seat-map" id="seat-map"></div>
+        <p class="price-info">Total: <span id="total-price">Rs 0</span></p>
+        <button id="proceed-checkout-btn">Proceed to Checkout</button>
+    </dialog>
+
+    <!-- Checkout -->
+    <dialog id="checkout-dialog" class="popup">
+        <button class="close-btn" aria-label="Close">&times;</button>
+        <h2>Checkout</h2>
+        <form id="checkout-form">
+            <label>
+                Name
+                <input type="text" name="name" required>
+            </label>
+            <label>
+                Phone
+                <input type="tel" name="phone" required pattern="[0-9]{10,12}">
+            </label>
+            <label>
+                Payment Method
+                <select name="payment" required>
+                    <option value="">Select</option>
+                    <option value="card">Credit/Debit Card</option>
+                    <option value="cash">Cash at Counter</option>
+                </select>
+            </label>
+            <button type="submit">Confirm Booking</button>
+        </form>
+    </dialog>
+
+    <!-- Ticket View -->
+    <dialog id="ticket-dialog" class="popup">
+        <button class="close-btn" aria-label="Close">&times;</button>
+        <h2>Your E‑Ticket</h2>
+        <div class="ticket-info">
+            <p><strong>Movie:</strong> <span id="ticket-movie"></span></p>
+            <p><strong>Date & Time:</strong> <span id="ticket-datetime"></span></p>
+            <p><strong>Seats:</strong> <span id="ticket-seats"></span></p>
+            <p><strong>Total Paid:</strong> <span id="ticket-price"></span></p>
+            <img id="ticket-qr" alt="QR code">
+        </div>
+        <button id="close-ticket-btn">Close</button>
+    </dialog>
+</body>
+</html>
